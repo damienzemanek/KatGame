@@ -18,4 +18,4 @@ MonoBehaviour:
   DEFAULT_attackStrength: 1
   DEFAULT_attackDelayDuration: 2
   DEFAULT_attackRange: 8
-  DEFAULT_health: 2
+  DEFAULT_health: 3

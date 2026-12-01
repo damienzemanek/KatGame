@@ -28,13 +28,12 @@ public static class BoundPropertyExtensions
         property.Update();
     }
 
-    public static void Update<T>(this ref BoundProperty<T, UnitConfig.TMProFormatted> property)
+    public static void Update<T>(this ref BoundProperty<T, UnitConfig.TMProFormatted> property, string additionalText = "")
     {
         var ugui = property.GetTMPro();
-        ugui.text = string.Format(string.IsNullOrEmpty(property.bound.format.strForm)
-                ? "{0}"
-                : property.bound.format.strForm,
-                property.value);   
+        ugui.text = property.bound.format.strForm + "  ";
+        ugui.text += property.value.ToString();
+        ugui.text += additionalText;
         ugui.fontSize = property.bound.format.textSize;
         ugui.fontStyle = property.bound.format.fontStyle;
     }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using EMILtools.Extensions;
+using EMILtools.Systems;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
@@ -27,9 +28,18 @@ public class Region : MonoBehaviour
     public class Army
     {
         public string ownerName;
-        [ShowInInspector] public int totalStrength => ownables.Sum(o => o.entity.entityStats.strength);
-        public List<Ownable> ownables = new();
+        [ShowInInspector] public int totalStrength => ownables.Sum(o => o.target.entity.entityStats.strength);
+        public List<Tracked<Ownable>> ownables = new();
+        public bool RemoveTracker(Tracked<Ownable> tracker)
+        {
+            ownables.Remove(tracker);
+            return true;
+        }
+        public SubResolvableCtx<Tracked<Ownable>> RemoveTargetTracker;
+        
+        public Army() => RemoveTargetTracker = new SubResolvableCtx<Tracked<Ownable>>(RemoveTracker);
     }
+    
 
     void Start()
     {
@@ -59,7 +69,10 @@ public class Region : MonoBehaviour
             captureProgress = 0f;
             return;
         }
-
+        
+        foreach (var army in armies)
+            army.ownables.RemoveAll(o => o == null || o.target == null);
+        
         var rankedArmies = armies
             .OrderByDescending(a => a.totalStrength)
             .ToList();
@@ -114,18 +127,21 @@ public class Region : MonoBehaviour
             var army = new Army();
             army.ownerName = ownable.ownerName;
             armies.Add(army);
-            army.ownables.Add(ownable);
+            army.ownables.Add(ownable.myTracker);
+            ownable.myTracker.onTargetLost.Add(army.RemoveTargetTracker);
             return;
         }
-        ownerArmy.ownables.Add(ownable);
+        ownerArmy.ownables.Add(ownable.myTracker);
     }
     
     void OnTriggerExit(Collider other)
     {
         if (!other.Has(out Ownable ownable)) return;
+
         var ownerArmy = armies.FirstOrDefault(a => a.ownerName == ownable.ownerName);
         if (ownerArmy == null) return;
-        ownerArmy.ownables.Remove(ownable);
+        ownerArmy.ownables.Remove(ownable.myTracker);
+        ownable.myTracker.onTargetLost.Remove(ownerArmy.RemoveTargetTracker);
         if (ownerArmy.ownables.Count == 0)
             armies.Remove(ownerArmy);
     }

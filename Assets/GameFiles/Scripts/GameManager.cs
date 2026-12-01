@@ -25,9 +25,11 @@ public class GameManager : Singleton<GameManager>
 
         foreach (var owner in owners)
         {
-            if(regions.All(region => region.ownerName == owner))
+            if (regions.All(region => region.ownerName == owner))
+            {
                 SomeoneWon(owner);
-            return;
+                return;
+            }
         }
     }
 

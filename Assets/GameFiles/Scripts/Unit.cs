@@ -167,11 +167,17 @@ public class Unit : Entity
     public void TryAttackClosest()
     {
         if (state == UnitState.Moving) return;
-        if (attackables.Count == 0) return;
+        if (attackables.Count == 0)
+        {
+            state = UnitState.Idle;
+            tfm_attackIndicator.gameObject.SetActive(false);
+            return;
+        }
         if (attackTimer < currStats.attackDelayDuration) return;
         
         attackTimer = 0;
         
+        attackables.RemoveAll(x => x.target == null);
         var closest = attackables.OrderBy(x => (x.target.transform.position - transform.position).sqrMagnitude).First();
         ((Unit)closest.target.entity).TakeDamage(currStats.dmg);
         tfm_attackIndicator.gameObject.SetActive(true);

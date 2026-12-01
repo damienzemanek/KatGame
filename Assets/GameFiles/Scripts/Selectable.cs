@@ -13,6 +13,7 @@ public interface ISelectableCapabaility
  
 public class Selectable : MonoBehaviour
 {
+    public GameObject selectedVis;
     public ISelectableCapabaility[] Capabilities;
     [SerializeField, HideInInspector] MonoBehaviour[] _capabilities = [];
     [ShowInInspector, InlineProperty] public MonoBehaviour[] capabilities
@@ -57,6 +58,7 @@ public class Selectable : MonoBehaviour
         ctx = new SelectCtx(this, Capabilities, selector);
         foreach (var capability in Capabilities)
             capability.OnSelect(ctx);
+        selectedVis.SetActive(true);
     }
     
     public void UnSelect(Selector selector, out SelectCtx ctx)
@@ -64,6 +66,7 @@ public class Selectable : MonoBehaviour
         ctx = new SelectCtx(this, Capabilities, selector);
         foreach (var capability in Capabilities)
             capability.OnUnSelect(ctx);
+        selectedVis.SetActive(false);
     }
     
     
