@@ -13,6 +13,7 @@ using System.Runtime.Serialization;
 using Sirenix.OdinInspector;
 
 
+
 [Serializable, InlineProperty]
 public struct TypeSerialized<TLookingForType> 
 {
@@ -33,8 +34,14 @@ public struct TypeSerialized<TLookingForType>
                 typeof(TLookingForType).IsAssignableFrom(t) &&
                 !t.IsAbstract);
     }
-    
-    public TypeSerialized(System.Type type) => _type = new TypeSerializedCore(type);
+
+    public TypeSerialized(System.Type type)
+    {
+        if(type != null && !typeof(TLookingForType).IsAssignableFrom(type))
+            throw new ArgumentException($"Type {type.Name} is not assignable to {typeof(TLookingForType).Name}");
+        
+        _type = new TypeSerializedCore(type);
+    }
 }
 
 public class NoType { }

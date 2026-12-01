@@ -27,7 +27,7 @@ public class Region : MonoBehaviour
     public class Army
     {
         public string ownerName;
-        [ShowInInspector] public int totalStrength => ownables.Sum(o => o.strengthValue);
+        [ShowInInspector] public int totalStrength => ownables.Sum(o => o.entity.entityStats.strength);
         public List<Ownable> ownables = new();
     }
 
@@ -101,6 +101,7 @@ public class Region : MonoBehaviour
         capturingOwner = null;
         captureProgress = 0f;
         txt_ownerName.text = (isOwned) ? string.Format(k_regionOwnedNameFormat, ownerName) : "Not Owned";
+        GameManager.Instance.CheckForRegionOwnership();
     }
 
     void OnTriggerEnter(Collider other)

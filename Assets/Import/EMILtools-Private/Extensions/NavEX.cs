@@ -35,28 +35,29 @@ namespace EMILtools.Extensions
 
         public static Func<bool> Reached(this NavMeshAgent agent, float timeout, float bufer = 0.1f)
         {
-            
             //Initial time is taken ONLY during the initial closure
             float startTime = Time.time;
             
             //This is the only thing being called over and over
             return () =>
             {
-                Debug.Log("Attempting to reach");
                 if (Time.time - startTime >= timeout) return true;
                 if (agent.pathPending) return false;
                 if (!agent.hasPath) return false;
-
-
+                
                 bool isCloseEnough = agent.remainingDistance < agent.stoppingDistance;
                 bool isStopped = agent.velocity.sqrMagnitude < 0.02f;
 
-                Debug.Log("close enough : " + isCloseEnough);
-                Debug.Log("is stopped : " + isStopped);
-
-
                 return (isCloseEnough || isStopped);
             };
+        }
+        
+        public static bool IsReached(this NavMeshAgent agent, float buffer = 0.1f)
+        {
+            ///bool isCloseEnough = agent.remainingDistance <= agent.stoppingDistance + buffer;
+            bool isStopped = agent.velocity.sqrMagnitude < 0.02f;
+
+            return isStopped;
         }
 
         public static void Halt(this NavMeshAgent agent, float duration = 0f)

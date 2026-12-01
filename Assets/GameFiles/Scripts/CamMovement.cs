@@ -1,4 +1,5 @@
 using System;
+using EMILtools.Extensions;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -36,9 +37,21 @@ public class CamMovement : MonoBehaviour
 
     public void Move(Vector2 input)
     {
-        Vector3 moveDirection = new Vector3(input.x, 0f, input.y);
-        float zoomMultiplier = Mathf.Lerp(zoomMoveRemap.y, zoomMoveRemap.x, zoomDiff / 50f);
-        cont.Move(moveDirection * ((moveSpeedScalar * zoomMultiplier) * Time.deltaTime));
+        Vector3 fwd = camZoomTarg.forward.With(y: 0).normalized;
+        Vector3 rgt = camZoomTarg.right.With(y: 0).normalized;
+
+        Vector3 moveDirection = fwd * input.y + rgt * input.x;
+
+        float zoomMultiplier = Mathf.Lerp(
+            zoomMoveRemap.y,
+            zoomMoveRemap.x,
+            zoomDiff / 50f
+        );
+        cont.Move(moveDirection.normalized * ((moveSpeedScalar * zoomMultiplier) * Time.deltaTime));
+       
+        orig = camZoomTarg.localPosition;
+        maxBack = new Vector3(orig.x, orig.y, zoomLocalZMinMax.x);
+        maxFwd = new Vector3(orig.x,  orig.y, zoomLocalZMinMax.y);
     }
 
     public float zoomDiff

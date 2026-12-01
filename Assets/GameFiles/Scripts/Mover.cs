@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 
 public class Mover : Singleton<Mover>
 {
-    public bool HasMovableUnitSelected(out MovableUnit _selectedUnit) => (_selectedUnit = selectedUnit) != null;
+    public bool HasMovableUnitSelected(out PlayerMovable selected) => (selected = this.selected) != null;
 
     public float indicatorYLock = 0.1f;
     public float moveRayRange = 100f;
@@ -14,7 +14,7 @@ public class Mover : Singleton<Mover>
     [Required] public Camera cam;
     
     [Required] public GameObject moveIndicator;
-    [ReadOnly] public MovableUnit selectedUnit;
+    [ReadOnly] public PlayerMovable selected;
     [ReadOnly] public Vector3 mousePos;
     [ReadOnly] public Vector3 worldPos;
     
@@ -27,7 +27,7 @@ public class Mover : Singleton<Mover>
     public void MoveUnavailable()
     {
         moveIndicator.SetActive(false);
-        selectedUnit = null;
+        selected = null;
     }
 
     void Update()

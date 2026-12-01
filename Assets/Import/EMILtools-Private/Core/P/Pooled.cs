@@ -1,9 +1,12 @@
 using System;
 using System.Collections.Generic;
+using Sirenix.OdinInspector;
 
 public class Pooled<T> where T : class
 {
-    readonly Stack<T> pool = new();
+    public readonly Func<T> GetFromPool;
+    
+    [ShowInInspector] readonly Stack<T> pool = new();
     readonly HashSet<T> active = new();
 
     readonly Func<T> createFunc;
@@ -23,6 +26,7 @@ public class Pooled<T> where T : class
         this.onGet = onGet;
         this.onRelease = onRelease;
         Prewarm(initialSize);
+        GetFromPool = Get;
     }
 
     public T Get()

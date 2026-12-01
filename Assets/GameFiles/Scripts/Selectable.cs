@@ -8,10 +8,9 @@ using static Selectable;
 public interface ISelectableCapabaility
 {
     void OnSelect(SelectCtx ctx);
-    void OnKeepSelect(SelectCtx ctx);
     void OnUnSelect(SelectCtx ctx);
 }
-
+ 
 public class Selectable : MonoBehaviour
 {
     public ISelectableCapabaility[] Capabilities;
@@ -59,13 +58,7 @@ public class Selectable : MonoBehaviour
         foreach (var capability in Capabilities)
             capability.OnSelect(ctx);
     }
-
-    public void KeepSelect(SelectCtx ctx)
-    {
-        foreach (var capability in Capabilities)
-            capability.OnKeepSelect(ctx);
-    }
-
+    
     public void UnSelect(Selector selector, out SelectCtx ctx)
     {
         ctx = new SelectCtx(this, Capabilities, selector);
