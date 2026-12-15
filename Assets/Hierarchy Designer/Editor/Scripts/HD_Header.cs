@@ -201,7 +201,7 @@ namespace HierarchyDesigner
             }
             else
             {
-                GameObject[] selection = Selection.gameObjects;
+                GameObject[] selection = UnityEditor.Selection.gameObjects;
                 if (selection == null || selection.Length == 0)
                 {
                     GameObject[] roots = scene.GetRootGameObjects();

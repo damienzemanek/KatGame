@@ -28,7 +28,14 @@ public class Region : MonoBehaviour
     public class Army
     {
         public string ownerName;
-        [ShowInInspector] public int totalStrength => ownables.Sum(o => o.target.entity.entityStats.strength);
+        [ShowInInspector] public int totalStrength => ownables.Sum(o =>
+        {
+            var targ = o.target; //Debug.Log(targ);
+            var entity = targ.entity; //Debug.Log(entity);
+            var stats = entity.entityStats; //Debug.Log(stats);
+            var str = stats.strength; //Debug.Log(str);
+            return str;
+        });
         public List<Tracked<Ownable>> ownables = new();
         public bool RemoveTracker(Tracked<Ownable> tracker)
         {

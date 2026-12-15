@@ -71,7 +71,7 @@ public class CamMovement : MonoBehaviour
             maxBack,
             ref smoothingVel,
             smoothing);
-        Debug.Log(zoomDiff);
+        //Debug.Log(zoomDiff);
     }
 
     public void ZoomFwd()
@@ -81,6 +81,6 @@ public class CamMovement : MonoBehaviour
             maxFwd,
             ref smoothingVel,
             smoothing);
-        Debug.Log(zoomDiff);
+        //Debug.Log(zoomDiff);
     }
 }

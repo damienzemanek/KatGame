@@ -2,9 +2,11 @@ using System;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 
+
+
 public class Pooled<T> where T : class
 {
-    public readonly Func<T> GetFromPool;
+    public readonly Func<T> DirectAccessGetter;
     
     [ShowInInspector] readonly Stack<T> pool = new();
     readonly HashSet<T> active = new();
@@ -26,7 +28,32 @@ public class Pooled<T> where T : class
         this.onGet = onGet;
         this.onRelease = onRelease;
         Prewarm(initialSize);
-        GetFromPool = Get;
+        DirectAccessGetter = Get;
+    }
+    
+    public T Get(T obj)
+    {
+        if (active.Contains(obj)) return obj;
+
+        var buffer = new Stack<T>();
+
+        while (pool.Count > 0)
+        {
+            var current = pool.Pop();
+
+            if (current == obj)
+            {
+                active.Add(obj);
+                onGet?.Invoke(obj);
+                while (buffer.Count > 0) pool.Push(buffer.Pop());
+                return obj;
+            }
+
+            buffer.Push(current);
+        }
+
+        while (buffer.Count > 0) pool.Push(buffer.Pop());
+        return null;
     }
 
     public T Get()

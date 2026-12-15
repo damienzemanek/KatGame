@@ -3714,14 +3714,14 @@ namespace HierarchyDesigner
                 if (GUILayout.Button(select, options[1], options[2]))
                 {
                     EditorApplication.ExecuteMenuItem("Window/General/Hierarchy");
-                    Selection.activeGameObject = child.gameObject;
+                    UnityEditor.Selection.activeGameObject = child.gameObject;
                 }
                 if (GUILayout.Button(viewInScene, options[3], options[2]))
                 {
-                    GameObject originalSelection = Selection.activeGameObject;
-                    Selection.activeGameObject = child.gameObject;
+                    GameObject originalSelection = UnityEditor.Selection.activeGameObject;
+                    UnityEditor.Selection.activeGameObject = child.gameObject;
                     SceneView.FrameLastActiveSceneView();
-                    Selection.activeGameObject = originalSelection;
+                    UnityEditor.Selection.activeGameObject = originalSelection;
                 }
                 if (GUILayout.Button(delete, options[1], options[2]))
                 {
@@ -4525,7 +4525,7 @@ namespace HierarchyDesigner
         #region Methods
         private void ReassignSelectedGameObjects()
         {
-            selectedGameObjects = new(Selection.gameObjects);
+            selectedGameObjects = new(UnityEditor.Selection.gameObjects);
             InitializeReorderableList();
         }
 

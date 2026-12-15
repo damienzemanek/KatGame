@@ -12,14 +12,7 @@ public abstract class Entity : MonoBehaviour
     [Serializable]
     public class EntityStats
     {
-        public BoundProperty<string, UnitConfig.TMProFormatted> entityName;
-        public BoundProperty<int, UnitConfig.TMProFormatted> strength; 
+        public BoundProperty<string, TMProFormatted> entityName;
+        public BoundProperty<int, TMProFormatted> strength; 
     }
-
-    public virtual void Start()
-    {
-        entityStats = cfgEntity.CreateInitialBoundProperties(Blackboard_HUD.Instance);
-    }
-    
-
 }

@@ -14,7 +14,7 @@ public class Inspectable : MonoBehaviour, ISelectableCapabaility
     public void OnUnSelect(Selectable.SelectCtx ctx)
     {
         onUnInspect?.Invoke(this);
-        Blackboard_HUD.Instance.inspectionTMProPool.ReleaseAll();
+        Blackboard_HUD.Instance.selectionPool.ReleaseAll();
         Blackboard_HUD.Instance.rect_region.RefreshLayoutGroupsImmediateAndRecursive();
     }
 }

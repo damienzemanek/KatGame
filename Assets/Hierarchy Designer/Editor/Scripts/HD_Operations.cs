@@ -40,7 +40,7 @@ namespace HierarchyDesigner
 
         public static void BeginRename(GameObject obj)
         {
-            Selection.activeObject = obj;
+            UnityEditor.Selection.activeObject = obj;
             EditorApplication.ExecuteMenuItem("Window/General/Hierarchy");
             EditorWindow.focusedWindow.SendEvent(EditorGUIUtility.CommandEvent("Rename"));
         }
@@ -149,7 +149,7 @@ namespace HierarchyDesigner
             menu.AddSeparator("");
             menu.AddItem(new("Add Tag..."), false, () =>
             {
-                Selection.activeObject = AssetDatabase.LoadAssetAtPath<Object>("ProjectSettings/TagManager.asset");
+                UnityEditor.Selection.activeObject = AssetDatabase.LoadAssetAtPath<Object>("ProjectSettings/TagManager.asset");
                 EditorApplication.ExecuteMenuItem("Window/General/Inspector");
             });
 
@@ -189,7 +189,7 @@ namespace HierarchyDesigner
             menu.AddSeparator("");
             menu.AddItem(new("Add Layer..."), false, () =>
             {
-                Selection.activeObject = AssetDatabase.LoadAssetAtPath<Object>("ProjectSettings/TagManager.asset");
+                UnityEditor.Selection.activeObject = AssetDatabase.LoadAssetAtPath<Object>("ProjectSettings/TagManager.asset");
                 EditorApplication.ExecuteMenuItem("Window/General/Inspector");
             });
 
@@ -331,7 +331,7 @@ namespace HierarchyDesigner
 
         public static void Activate_SelectedGameObjects(bool activeState)
         {
-            GameObject[] selectedGameObjects = Selection.gameObjects;
+            GameObject[] selectedGameObjects = UnityEditor.Selection.gameObjects;
             if (selectedGameObjects.Length < 1)
             {
                 Debug.Log($"No GameObject(s) selected. Please select at least one GameObject to {(activeState ? "activate" : "deactivate")}.");
@@ -528,7 +528,7 @@ namespace HierarchyDesigner
 
         public static void Count_SelectedGameObjects()
         {
-            GameObject[] selectedGameObjects = Selection.gameObjects;
+            GameObject[] selectedGameObjects = UnityEditor.Selection.gameObjects;
             if (selectedGameObjects.Length < 1)
             {
                 Debug.Log($"No GameObject(s) selected. Please select at least one GameObject to count.");
@@ -710,7 +710,7 @@ namespace HierarchyDesigner
 
         public static void Lock_SelectedGameObjects(bool lockState)
         {
-            GameObject[] selectedGameObjects = Selection.gameObjects;
+            GameObject[] selectedGameObjects = UnityEditor.Selection.gameObjects;
             if (selectedGameObjects.Length < 1)
             {
                 Debug.Log($"No GameObject(s) selected. Please select at least one GameObject to {(lockState ? "lock" : "unlock")}.");
@@ -897,7 +897,7 @@ namespace HierarchyDesigner
         #region Rename
         public static void Rename_SelectedGameObjects(string sortingActionDescription, bool autoIndex)
         {
-            List<GameObject> selectedGameObjects = new(Selection.gameObjects);
+            List<GameObject> selectedGameObjects = new(UnityEditor.Selection.gameObjects);
             if (selectedGameObjects.Count < 1)
             {
                 Debug.Log($"No GameObject(s) selected. Please select at least one GameObject to {sortingActionDescription}.");
@@ -939,7 +939,7 @@ namespace HierarchyDesigner
             if (gameObjects.Count > 0)
             {
                 FocusHierarchyWindow();
-                Selection.objects = gameObjects.ToArray();
+                UnityEditor.Selection.objects = gameObjects.ToArray();
             }
             else
             {
@@ -1097,7 +1097,7 @@ namespace HierarchyDesigner
 
         public static void Sort_GameObjectChildren(Comparison<GameObject> comparison, string sortingActionDescription)
         {
-            GameObject[] selectedGameObjects = Selection.gameObjects;
+            GameObject[] selectedGameObjects = UnityEditor.Selection.gameObjects;
             if (selectedGameObjects.Length == 0)
             {
                 Debug.Log($"No Parent GameObjects selected. Please select at least one Parent GameObject to {sortingActionDescription}.");
@@ -1191,7 +1191,7 @@ namespace HierarchyDesigner
 
         public static void Sort_GameObjectChildrenRandomly(string sortingActionDescription)
         {
-            GameObject[] selectedGameObjects = Selection.gameObjects;
+            GameObject[] selectedGameObjects = UnityEditor.Selection.gameObjects;
             if (selectedGameObjects.Length == 0)
             {
                 Debug.Log($"No Parent GameObjects selected. Please select at least one Parent GameObject to {sortingActionDescription}.");
@@ -1257,7 +1257,7 @@ namespace HierarchyDesigner
 
         public static void RefreshSelectedGameObjectsData()
         {
-            GameObject[] selectedGameObjects = Selection.gameObjects;
+            GameObject[] selectedGameObjects = UnityEditor.Selection.gameObjects;
             if (selectedGameObjects.Length > 0)
             {
                 foreach (GameObject selectedGameObject in selectedGameObjects)
@@ -1275,7 +1275,7 @@ namespace HierarchyDesigner
         {
             if (!HD_Settings.EnableGameObjectMainIcon || HD_Settings.MainIconUpdateMode != HD_Settings.UpdateMode.Smart) return;
 
-            GameObject[] selectedGameObjects = Selection.gameObjects;
+            GameObject[] selectedGameObjects = UnityEditor.Selection.gameObjects;
             if (selectedGameObjects.Length > 0)
             {
                 foreach (GameObject selectedGameObject in selectedGameObjects)
@@ -1298,7 +1298,7 @@ namespace HierarchyDesigner
         {
             if (!HD_Settings.EnableGameObjectComponentIcons || HD_Settings.ComponentsIconsUpdateMode != HD_Settings.UpdateMode.Smart) return;
 
-            GameObject[] selectedGameObjects = Selection.gameObjects;
+            GameObject[] selectedGameObjects = UnityEditor.Selection.gameObjects;
             if (selectedGameObjects.Length > 0)
             {
                 foreach (GameObject selectedGameObject in selectedGameObjects)
@@ -1321,7 +1321,7 @@ namespace HierarchyDesigner
         {
             if (!HD_Settings.EnableHierarchyTree || HD_Settings.HierarchyTreeUpdateMode != HD_Settings.UpdateMode.Smart) return;
 
-            GameObject[] selectedGameObjects = Selection.gameObjects;
+            GameObject[] selectedGameObjects = UnityEditor.Selection.gameObjects;
             if (selectedGameObjects.Length > 0)
             {
                 foreach (GameObject selectedGameObject in selectedGameObjects)
@@ -1344,7 +1344,7 @@ namespace HierarchyDesigner
         {
             if (!HD_Settings.EnableGameObjectTag || HD_Settings.TagUpdateMode != HD_Settings.UpdateMode.Smart) return;
 
-            GameObject[] selectedGameObjects = Selection.gameObjects;
+            GameObject[] selectedGameObjects = UnityEditor.Selection.gameObjects;
             if (selectedGameObjects.Length > 0)
             {
                 foreach (GameObject selectedGameObject in selectedGameObjects)
@@ -1367,7 +1367,7 @@ namespace HierarchyDesigner
         {
             if (!HD_Settings.EnableGameObjectLayer || HD_Settings.LayerUpdateMode != HD_Settings.UpdateMode.Smart) return;
 
-            GameObject[] selectedGameObjects = Selection.gameObjects;
+            GameObject[] selectedGameObjects = UnityEditor.Selection.gameObjects;
             if (selectedGameObjects.Length > 0)
             {
                 foreach (GameObject selectedGameObject in selectedGameObjects)

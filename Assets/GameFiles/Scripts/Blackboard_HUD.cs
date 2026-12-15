@@ -10,34 +10,32 @@ using UnityEngine.UI;
 public class Blackboard_HUD : Singleton<Blackboard_HUD>
 {
     [Required] public RectTransform rect_region;
-    [Required] public Transform parent_inspectionDetailParent;
-    [Required] public GameObject pr_inspectionDetailText;
-    [NonSerialized, ShowInInspector] public Pooled<TextMeshProUGUI> inspectionTMProPool;
+    [Required] public Transform parent_selections;
+    [Required] public GameObject pr_vlg_selection;
 
-    [SerializeField] public UnitConfig.TextMeshProFormat nameFormat;
-    [SerializeField] public UnitConfig.TextMeshProFormat strengthFormat;
-    [SerializeField] public UnitConfig.TextMeshProFormat speedFormat;
-    [SerializeField] public UnitConfig.TextMeshProFormat healthFormat;
-    [SerializeField] public UnitConfig.TextMeshProFormat dmgFormat;
-    [SerializeField] public UnitConfig.TextMeshProFormat rangeFormat;
-    [SerializeField] public UnitConfig.TextMeshProFormat attackDelayDurationFormat;
+    [NonSerialized, ShowInInspector] public Pooled<Selection> selectionPool;
+
+    [SerializeField] public TextMeshProFormat nameFormat;
+    [SerializeField] public TextMeshProFormat strengthFormat;
+    [SerializeField] public TextMeshProFormat speedFormat;
+    [SerializeField] public TextMeshProFormat healthFormat;
+    [SerializeField] public TextMeshProFormat dmgFormat;
+    [SerializeField] public TextMeshProFormat rangeFormat;
+    [SerializeField] public TextMeshProFormat attackDelayDurationFormat;
 
     protected override void Awake()
     {
         base.Awake();
-        inspectionTMProPool = new(
-            createFunc: () => Instantiate(pr_inspectionDetailText, parent_inspectionDetailParent).Get<TextMeshProUGUI>(),
-            onGet: (txt) =>
+        selectionPool = new(
+            createFunc: () => Instantiate(pr_vlg_selection, parent_selections).Get<Selection>(),
+            onGet: (selection) =>
             {
-                txt.text = string.Empty;
-                txt.gameObject.SetActive(true);
-                Debug.Log("Getting text");
+                selection.detailPool.ReleaseAll();
+                selection.ShowSelecion();
             },
-            onRelease: (txt) =>
+            onRelease: (selection) =>
             {
-                txt.text = string.Empty;
-                txt.gameObject.SetActive(false);
-                Debug.Log("Releasing text");
+                selection.HideSelecion();
             },
             0
         );

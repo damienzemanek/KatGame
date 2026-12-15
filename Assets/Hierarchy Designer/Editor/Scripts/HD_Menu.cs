@@ -44,7 +44,7 @@ namespace HierarchyDesigner
         [MenuItem(HD_Constants.GroupFolders + "/Transform GameObject into a Folder", false, HD_Constants.MenuPriorityTwo)]
         public static void TransformGameObjectIntoAFolder()
         {
-            GameObject selectedObject = Selection.activeGameObject;
+            GameObject selectedObject = UnityEditor.Selection.activeGameObject;
             if (selectedObject == null)
             {
                 Debug.LogWarning("No GameObject selected.");
@@ -80,7 +80,7 @@ namespace HierarchyDesigner
         [MenuItem(HD_Constants.GroupFolders + "/Transform Folder into a GameObject", false, HD_Constants.MenuPriorityTwo + 1)]
         public static void TransformFolderIntoAGameObject()
         {
-            GameObject selectedObject = Selection.activeGameObject;
+            GameObject selectedObject = UnityEditor.Selection.activeGameObject;
             if (selectedObject == null)
             {
                 Debug.LogWarning("No GameObject selected.");
@@ -139,7 +139,7 @@ namespace HierarchyDesigner
         [MenuItem(HD_Constants.GroupSeparators + "/Transform GameObject into a Separator", false, HD_Constants.MenuPriorityTwo)]
         public static void TransformGameObjectIntoASeparator()
         {
-            GameObject selectedObject = Selection.activeGameObject;
+            GameObject selectedObject = UnityEditor.Selection.activeGameObject;
             if (selectedObject == null)
             {
                 Debug.LogWarning("No GameObject selected.");
@@ -186,7 +186,7 @@ namespace HierarchyDesigner
         [MenuItem(HD_Constants.GroupSeparators + "/Transform Separator into a GameObject", false, HD_Constants.MenuPriorityTwo + 1)]
         public static void TransformSeparatorIntoAGameObject()
         {
-            GameObject selectedObject = Selection.activeGameObject;
+            GameObject selectedObject = UnityEditor.Selection.activeGameObject;
             if (selectedObject == null)
             {
                 Debug.LogWarning("No GameObject selected.");

@@ -7,34 +7,35 @@ using UnityEngine;
 
 
 [Serializable]
+public struct TextMeshProFormat
+{
+    public string strForm;
+    public int textSize;
+    public FontStyles fontStyle;
+    public int sortOrder;
+}
+    
+[Serializable]
+public class TMProFormatted
+{
+    public TMProFormatted() { }
+        
+    public Func<TextMeshProUGUI> cachedPoolGetFunc;
+    public TextMeshProFormat format;
+
+    public TMProFormatted(
+        TextMeshProFormat format,
+        Func<TextMeshProUGUI> cachedPoolGetFunc)
+    {
+        this.format = format; 
+        this.cachedPoolGetFunc = cachedPoolGetFunc;
+    }
+}
+
+[Serializable]
 [CreateAssetMenu(fileName = "New Unit Config", menuName = "SO/Unit Config")]
 public class UnitConfig : EntityConfig
 {
-    [Serializable]
-    public struct TextMeshProFormat
-    {
-        public string strForm;
-        public int textSize;
-        public FontStyles fontStyle;
-        public int sortOrder;
-    }
-    
-    [Serializable]
-    public struct TMProFormatted
-    {
-        public Func<TextMeshProUGUI> getter;
-        public TextMeshProUGUI cached;
-        public TextMeshProFormat format;
-
-        public TMProFormatted(
-            TextMeshProFormat format,
-            Func<TextMeshProUGUI> getter)
-        {
-            this.format = format; 
-            this.getter = getter;
-        }
-    }
-    
     [Serializable]
     public class UnitStats
     {
@@ -51,15 +52,14 @@ public class UnitConfig : EntityConfig
     public float DEFAULT_attackRange = 1f;
     public int DEFAULT_health = 10;
     
-    public UnitStats CreateInitialBoundProperties(Blackboard_HUD dependancy)
-    {
-       return new UnitStats()
-        {
-            speed = new (new TMProFormatted(dependancy.speedFormat, dependancy.inspectionTMProPool.GetFromPool), DEFAULT_speed),
-            dmg = new(new TMProFormatted(dependancy.dmgFormat, dependancy.inspectionTMProPool.GetFromPool), DEFAULT_attackStrength),
-            attackDelayDuration = new(new TMProFormatted(dependancy.attackDelayDurationFormat, dependancy.inspectionTMProPool.GetFromPool), DEFAULT_attackDelayDuration),
-            attackRange = new(new TMProFormatted(dependancy.rangeFormat, dependancy.inspectionTMProPool.GetFromPool), DEFAULT_attackRange),
-            health = new(new TMProFormatted(dependancy.healthFormat, dependancy.inspectionTMProPool.GetFromPool), DEFAULT_health)
-        };
+    public UnitStats CreateUnitBoundProperties()
+    { 
+        var newStats = new  UnitStats();
+        newStats.speed = BoundProperty<float, TMProFormatted>.CreateUnbound(DEFAULT_speed);
+        newStats.dmg = BoundProperty<int, TMProFormatted>.CreateUnbound(DEFAULT_strength);
+        newStats.attackDelayDuration = BoundProperty<float, TMProFormatted>.CreateUnbound(DEFAULT_attackDelayDuration);
+        newStats.attackRange = BoundProperty<float, TMProFormatted>.CreateUnbound(DEFAULT_attackRange);
+        newStats.health = BoundProperty<int, TMProFormatted>.CreateUnbound(DEFAULT_health);
+        return newStats;
     }
 }

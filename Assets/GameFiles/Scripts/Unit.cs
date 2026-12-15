@@ -1,9 +1,11 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
 using EMILtools.Extensions;
 using EMILtools.Systems;
+using NUnit.Framework;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
@@ -64,14 +66,15 @@ public class Unit : Entity
         ownable = this.Get<Ownable>();
     }
     
-    public override void Start()
+    public void Start()
     {
-        base.Start();
         inspectable = this.Get<Inspectable>();
         inspectable.onInspect += DisplayUnitDetails;
         inspectable.onUnInspect += UnDisplayUnitDetails;
+
+        entityStats = cfgEntity.CreateEntityBoundProperties();
+        currStats = cfgUnit.CreateUnitBoundProperties();
         
-        currStats = cfgUnit.CreateInitialBoundProperties(Blackboard_HUD.Instance);
         float r = currStats.attackRange;
         tfm_vision.localScale = new Vector3(r, r, r);
         
@@ -112,30 +115,45 @@ public class Unit : Entity
             TryAttackClosest();
         }
     }
-    
 
+    private Selection cachedSelection = null;
+    List<Ordered<TextMeshProUGUI>> buffer_orderableDetails = new();
     public void DisplayUnitDetails(Inspectable inspectable)
     {
-        entityStats.entityName.Update();
-        entityStats.strength.Update();
-        currStats.speed.Update();
-        currStats.health.Update();
-        currStats.attackDelayDuration.Update();
-        currStats.attackRange.Update();
-        currStats.dmg.Update();
-        Sort(Blackboard_HUD.Instance.rect_region);
+        Debug.Log("Displaying unit detials on Unit: " + gameObject.name);
+        
+        var selection = cachedSelection = Blackboard_HUD.Instance.selectionPool.Get();
+        var getter = selection.detailPool.DirectAccessGetter;
+        var hud = Blackboard_HUD.Instance;
+        
+        buffer_orderableDetails.Clear();
+        buffer_orderableDetails.Add(entityStats.entityName.UpdateOrLazyInit(hud.nameFormat, getter));
+        buffer_orderableDetails.Add(entityStats.strength.UpdateOrLazyInit(hud.strengthFormat, getter));
+        buffer_orderableDetails.Add(currStats.speed.UpdateOrLazyInit(hud.speedFormat, getter));
+        buffer_orderableDetails.Add(currStats.health.UpdateOrLazyInit(hud.healthFormat, getter));
+        buffer_orderableDetails.Add(currStats.attackDelayDuration.UpdateOrLazyInit(hud.attackDelayDurationFormat, getter ));
+        buffer_orderableDetails.Add(currStats.attackRange.UpdateOrLazyInit(hud.rangeFormat, getter));
+        buffer_orderableDetails.Add(currStats.dmg.UpdateOrLazyInit(hud.dmgFormat, getter));
+        
+        Sort(buffer_orderableDetails);
+        
+        selection.gameObject.Get<RectTransform>().RefreshLayoutGroupsImmediateAndRecursive();
     }
 
     public void UnDisplayUnitDetails(Inspectable inspectable)
     {
-        entityStats.entityName.Hide();
-        entityStats.strength.Hide();
-        currStats.speed.Hide();
-        currStats.health.Hide();
-        currStats.attackDelayDuration.Hide();
-        currStats.attackRange.Hide();
-        currStats.dmg.Hide();
-        
+        if (cachedSelection == null) return;
+        cachedSelection.detailPool.ReleaseAll();
+        cachedSelection = null;
+
+        // entityStats.entityName.Hide();
+        // entityStats.strength.Hide();
+        // currStats.speed.Hide();
+        // currStats.health.Hide();
+        // currStats.attackDelayDuration.Hide();
+        // currStats.attackRange.Hide();
+        // currStats.dmg.Hide();
+
     }
     
 
@@ -199,33 +217,13 @@ public class Unit : Entity
         Destroy(gameObject);
     }
     
-    
-    
-    void Sort(Transform parent)
+    void Sort(List<Ordered<TextMeshProUGUI>> orderableList)
     {
-        sortingBuffer.Clear();
-
-        sortingBuffer.Add((entityStats.entityName.bound.format.sortOrder, entityStats.entityName.bound.cached));
-        sortingBuffer.Add((entityStats.strength.bound.format.sortOrder, entityStats.strength.bound.cached));
-        sortingBuffer.Add((currStats.speed.bound.format.sortOrder, currStats.speed.bound.cached));
-        sortingBuffer.Add((currStats.dmg.bound.format.sortOrder, currStats.dmg.bound.cached));
-        sortingBuffer.Add((currStats.attackDelayDuration.bound.format.sortOrder, currStats.attackDelayDuration.bound.cached));
-        sortingBuffer.Add((currStats.attackRange.bound.format.sortOrder, currStats.attackRange.bound.cached));
-        sortingBuffer.Add((currStats.health.bound.format.sortOrder, currStats.health.bound.cached));
-
-        sortingBuffer.Sort((a, b) =>
+        orderableList.Sort((a, b) => a.order.CompareTo(b.order));
+        for (int i = 0; i < orderableList.Count; i++)
         {
-            var x = ((int, TextMeshProUGUI))a;
-            var y = ((int, TextMeshProUGUI))b;
-            return x.Item1.CompareTo(y.Item1);
-        });
-
-        for (int i = 0; i < sortingBuffer.Count; i++)
-        {
-            var element = ((int, TextMeshProUGUI))sortingBuffer[i];
-
-            if (element.Item2 != null)
-                element.Item2.transform.SetSiblingIndex(i + 1);
+            var element = orderableList[i].value;
+            if (element != null) element.transform.SetSiblingIndex(i + 1);
         }
     }
 }

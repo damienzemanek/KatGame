@@ -281,7 +281,7 @@ namespace HierarchyDesigner
                 {
                     if (IsShortcutPressed(toggleGameObjectActiveStateKeyCode))
                     {
-                        GameObject[] selectedGameObjects = Selection.gameObjects;
+                        GameObject[] selectedGameObjects = UnityEditor.Selection.gameObjects;
                         if (selectedGameObjects != null && selectedGameObjects.Length > 1)
                         {
                             ProcessToggleGameObjectActiveStateMajorShortcut(selectedGameObjects);
@@ -293,7 +293,7 @@ namespace HierarchyDesigner
                     }
                     if (IsShortcutPressed(toggleLockStateKeyCode))
                     {
-                        GameObject[] selectedGameObjects = Selection.gameObjects;
+                        GameObject[] selectedGameObjects = UnityEditor.Selection.gameObjects;
                         if (selectedGameObjects != null && selectedGameObjects.Length > 1)
                         {
                             ProcessToggleGameObjectLockStateMajorShortcut(selectedGameObjects);
@@ -465,7 +465,7 @@ namespace HierarchyDesigner
 #pragma warning disable CS0618
 #endif
 #if UNITY_6000_3_OR_NEWER
-                bool isSelected = Array.IndexOf(Selection.entityIds, instanceID) >= 0;
+                bool isSelected = Array.IndexOf(UnityEditor.Selection.entityIds, instanceID) >= 0;
 #else
                 bool isSelected = Array.IndexOf(Selection.instanceIDs, instanceID) >= 0;
 #endif
@@ -1458,7 +1458,7 @@ namespace HierarchyDesigner
 
         private static void ProcessRenameMajorShortcut()
         {
-            List<GameObject> selectedGameObjects = new(Selection.gameObjects);
+            List<GameObject> selectedGameObjects = new(UnityEditor.Selection.gameObjects);
             if (selectedGameObjects.Count < 1) { return; }
             HD_Rename.OpenWindow(selectedGameObjects, true, 0);
         }
