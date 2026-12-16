@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using EMILtools.Extensions;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -18,9 +20,15 @@ public class Selector : MonoBehaviour
     
     public float selectorRayDist = 100f;
     public LayerMask selectionMask;
+
+    public struct SelectionCtx
+    {
+        public Selectable selectable;
+        public Selection selectionInfo;
+    }
     
     [ReadOnly] public SelectionState selectionState;
-    [ReadOnly] public Selectable currentlySelected;
+    [ReadOnly] public List<SelectionCtx> currSelections = new();
     [ReadOnly] public Selectable currentlyHovered;
     [ReadOnly] public Vector3 mousePos;
     [BoxGroup("Refs")] [Required] public Camera cam;
@@ -50,11 +58,15 @@ public class Selector : MonoBehaviour
     {
         if (!HasHovered(out var hovered))
         {
-            if(currentlySelected != null) currentlySelected.UnSelect(this, out _);
+            if (currSelections.Any(s => s.selectable == currentlyHovered)) return;
+            // if(currentlySelected != null) currentlySelected.UnSelect(this, out _);
             return;
         }
         selectionState = SelectionState.Selected;
-        if(currentlySelected != null) currentlySelected.UnSelect(this, out _);
+        // if(currentlySelected != null) currentlySelected.UnSelect(this, out _);
+        var ctx = new SelectionCtx();
+        ctx.selectable = currentlyHovered;
+        currSelections.Add(ctx);
         currentlySelected = hovered;
         currentlySelected.Select(this, out _);
     }
